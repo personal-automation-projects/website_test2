@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="theme-color" content="#050d1a"/>
+  <title>Nexora AI Studio — Where Creativity Meets Intelligence</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+
+  <style>
+    /* ═══════════════════════════════════════════════
+       ROOT VARIABLES
+    ═══════════════════════════════════════════════ */
+    :root {
+      --primary:       #00c6ff;
+      --secondary:     #0072ff;
+      --accent:        #7b2ff7;
+      --dark:          #050d1a;
+      --dark2:         #0a1628;
+      --dark3:         #0f2040;
+      --card-bg:       rgba(255,255,255,0.04);
+      --card-border:   rgba(0,198,255,0.15);
+      --muted:         rgba(255,255,255,0.55);
+      --grad:          linear-gradient(135deg,#00c6ff 0%,#0072ff 50%,#7b2ff7 100%);
+      --grad-glow:     linear-gradient(135deg,rgba(0,198,255,.12),rgba(123,47,247,.12));
+      --nav-h:         68px;
+    }
+
+    /* ═══════════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: #fff;
+      overflow-x: hidden;
+      line-height: 1.7;
+      width: 100%;
+      max-width: 100vw;
+    }
+
+    h1,h2,h3,h4,h5 { font-family: 'Space Grotesk', sans-serif; }
+    img { max-width: 100%; height: auto; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+    /* ═══════════════════════════════════════════════
+       LOADER
+    ═══════════════════════════════════════════════ */
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--dark);
+      z-index: 99999;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1.2rem;
+      transition: opacity .5s ease, visibility .5s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .loader-logo {
+      width: 64px; height: 64px;
+      background: var(--grad);
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; font-weight: 900;
+      font-family: 'Space Grotesk', sans-serif;
+      animation: loaderPulse 1s ease-in-out infinite;
+      box-shadow: 0 0 40px rgba(0,198,255,.4);
+    }
+    @keyframes loaderPulse {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.06); }
+    }
+    .loader-bar {
+      width: min(200px, 60vw); height: 3px;
+      background: rgba(255,255,255,.08); border-radius: 10px; overflow: hidden;
+    }
+    .loader-bar-fill {
+      height: 100%; background: var(--grad); border-radius: 10px;
+      animation: loaderFill 1.6s ease forwards;
+    }
+    @keyframes loaderFill { from { width:0; } to { width:100%; } }
+    .loader-text {
+      font-size: .75rem; color: var(--muted);
+      letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
+      text-align: center; padding: 0 1rem;
+    }
+
+    /* ═══════════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════════ */
+    .navbar {
+      background: rgba(5,13,26,.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(0,198,255,.1);
+      padding: 0;
+      height: var(--nav-h);
+      position: fixed; width: 100%; top: 0; z-index: 9000;
+      transition: background .3s, box-shadow .3s;
+    }
+    .navbar.scrolled {
+      background: rgba(5,13,26,.98);
+      box-shadow: 0 4px 30px rgba(0,198,255,.1);
+    }
+    .navbar .container {
+      height: 100%;
+      display: flex; align-items: center;
+    }
+    .navbar-brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .brand-logo {
+      width: 38px; height: 38px;
+      background: var(--grad); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.1rem; color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      box-shadow: 0 0 16px rgba(0,198,255,.35);
+      flex-shrink: 0;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800; font-size: 1rem;
+      background: var(--grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .brand-tagline { font-size: .6rem; color: var(--muted); letter-spacing: .06em; }
+
+    .navbar-toggler {
+      border: 1px solid rgba(0,198,255,.3);
+      padding: .35rem .55rem; margin-left: auto;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,198,255,0.9%29' stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* Mobile nav drawer */
+    .navbar-collapse {
+      background: rgba(5,13,26,.98);
+      border-top: 1px solid rgba(0,198,255,.1);
+      padding: .8rem 1rem 1.2rem;
+    }
+    @media (min-width: 992px) {
+      .navbar-collapse {
+        background: transparent;
+        border-top: none;
+        padding: 0;
+      }
+    }
+
+    .nav-link {
+      color: rgba(255,255,255,.75) !important;
+      font-weight: 500; font-size: .88rem;
+      padding: .55rem 1rem !important;
+      transition: color .3s; border-radius: 8px;
+      position: relative;
+    }
+    .nav-link:hover { color: #fff !important; background: rgba(0,198,255,.06); }
+
+    @media (min-width: 992px) {
+      .nav-link::after {
+        content: ''; position: absolute;
+        bottom: 2px; left: 50%; transform: translateX(-50%);
+        width: 0; height: 2px;
+        background: var(--grad); border-radius: 2px;
+        transition: width .3s;
+      }
+      .nav-link:hover::after { width: 55%; }
+      .nav-link:hover { background: transparent; }
+    }
+
+    .btn-nav {
+      background: var(--grad) !important;
+      border: none; color: #fff !important;
+      padding: .45rem 1.3rem !important;
+      border-radius: 50px; font-weight: 700; font-size: .82rem;
+      transition: all .3s; box-shadow: 0 4px 18px rgba(0,198,255,.3);
+      display: inline-block; text-align: center;
+    }
+    .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,198,255,.5); }
+
+    @media (max-width: 991px) {
+      .btn-nav { margin-top: .5rem; width: 100%; }
+    }
+
+    /* ═══════════════════════════════════════════════
+       GRADIENT TEXT UTILITY
+    ═══════════════════════════════════════════════ */
+    .gradient-text {
+      background: var(--grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ═══════════════════════════════════════════════
+       SECTION COMMONS
+    ═══════════════════════════════════════════════ */
+    section { padding: 90px 0; width: 100%; }
+
+    @media (max-width: 767px) { section { padding: 64px 0; } }
+    @media (max-width: 480px) { section { padding: 52px 0; } }
+
+    .section-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(0,198,255,.08);
+      border: 1px solid rgba(0,198,255,.2);
+      border-radius: 50px; padding: .3rem .95rem;
+      font-size: .72rem; font-weight: 700;
+      color: var(--primary); letter-spacing: .1em; text-transform: uppercase;
+      margin-bottom: .9rem;
+    }
+    .section-title {
+      font-size: clamp(1.7rem, 5vw, 3rem);
+      font-weight: 800; line-height: 1.15;
+      letter-spacing: -.02em; margin-bottom: .8rem;
+    }
+    .section-subtitle {
+      font-size: clamp(.85rem, 2.5vw, 1.05rem);
+      color: var(--muted); max-width: 540px;
+      margin: 0 auto 3rem; line-height: 1.75;
+    }
+    .divider-line {
+      width: 52px; height: 3px;
+      background: var(--grad); border-radius: 3px;
+      margin: .8rem 0 1.3rem;
+    }
+    .divider-line.center { margin: .8rem auto 1.3rem; }
+
+    /* ═══════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════ */
+    #hero {
+      min-height: 100svh;
+      padding-top: var(--nav-h);
+      background: var(--dark);
+      position: relative;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg::before {
+      content: '';
+      position: absolute; top: -30%; left: -20%;
+      width: 70%; height: 70%;
+      background: radial-gradient(ellipse, rgba(0,198,255,.1) 0%, transparent 70%);
+      animation: float1 8s ease-in-out infinite;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; bottom: -20%; right: -10%;
+      width: 60%; height: 60%;
+      background: radial-gradient(ellipse, rgba(123,47,247,.1) 0%, transparent 70%);
+      animation: float2 10s ease-in-out infinite;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,198,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,198,255,.04) 1px, transparent 1px);
+      background-size: 55px 55px;
+    }
+    @keyframes float1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(3%,5%) scale(1.05)} }
+    @keyframes float2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-3%,-4%) scale(1.08)} }
+
+    #particles-container { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1; }
+
+    .hero-content { position: relative; z-index: 2; width: 100%; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,198,255,.1);
+      border: 1px solid rgba(0,198,255,.25);
+      border-radius: 50px; padding: .38rem 1.1rem;
+      font-size: .75rem; font-weight: 700;
+      color: var(--primary); letter-spacing: .08em; text-transform: uppercase;
+      margin-bottom: 1.3rem;
+    }
+    .hero-badge .dot {
+      width: 7px; height: 7px;
+      background: var(--primary); border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 8vw, 5.2rem);
+      font-weight: 900; line-height: 1.06;
+      letter-spacing: -.025em; margin-bottom: 1.2rem;
+    }
+    .hero-subtitle {
+      font-size: clamp(.88rem, 2.5vw, 1.15rem);
+      color: var(--muted); max-width: 540px;
+      margin-bottom: 2.2rem; font-weight: 400; line-height: 1.75;
+    }
+
+    .hero-cta-group {
+      display: flex; flex-wrap: wrap; gap: .85rem;
+      margin-bottom: 3rem;
+    }
+    .btn-primary-custom {
+      background: var(--grad); border: none; color: #fff;
+      padding: .8rem 1.9rem; border-radius: 50px;
+      font-weight: 700; font-size: clamp(.82rem,2vw,.95rem);
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: all .3s;
+      box-shadow: 0 8px 28px rgba(0,198,255,.32);
+      white-space: nowrap;
+    }
+    .btn-primary-custom:hover { transform:translateY(-3px); box-shadow:0 14px 38px rgba(0,198,255,.5); color:#fff; }
+
+    .btn-outline-custom {
+      background: transparent;
+      border: 1.5px solid rgba(0,198,255,.4);
+      color: rgba(255,255,255,.85);
+      padding: .8rem 1.9rem; border-radius: 50px;
+      font-weight: 600; font-size: clamp(.82rem,2vw,.95rem);
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: all .3s; white-space: nowrap;
+    }
+    .btn-outline-custom:hover { background:rgba(0,198,255,.1); border-color:var(--primary); color:#fff; transform:translateY(-3px); }
+
+    @media (max-width: 480px) {
+      .hero-cta-group { flex-direction: column; }
+      .btn-primary-custom, .btn-outline-custom { width: 100%; justify-content: center; }
+    }
+
+    .hero-stats {
+      display: flex; flex-wrap: wrap; gap: 2rem;
+    }
+    @media (max-width: 380px) { .hero-stats { gap: 1.2rem; } }
+
+    .stat-item { text-align: left; }
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 5vw, 2.1rem);
+      font-weight: 800;
+      background: var(--grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; line-height: 1;
+    }
+    .stat-label { font-size: .75rem; color: var(--muted); font-weight: 500; margin-top: 3px; }
+
+    /* Hero visual card */
+    .hero-visual { position: relative; z-index: 2; }
+
+    .hero-card-main {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(0,198,255,.2);
+      border-radius: 22px; padding: 1.6rem;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 28px 70px rgba(0,0,0,.5), 0 0 50px rgba(0,198,255,.07);
+      position: relative; overflow: hidden;
+    }
+    .hero-card-main::before {
+      content: ''; position: absolute;
+      top:0; left:0; right:0; height:1px;
+      background: linear-gradient(90deg,transparent,rgba(0,198,255,.6),transparent);
+    }
+    .card-header-row {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 1.2rem;
+    }
+    .card-dot { width:11px; height:11px; border-radius:50%; }
+    .dot-red{background:#ff5f57} .dot-yellow{background:#febc2e} .dot-green{background:#28c840}
+    .card-title-small { font-size:.75rem; color:var(--muted); margin-left:auto; }
+
+    .service-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(0,198,255,.08);
+      border: 1px solid rgba(0,198,255,.18);
+      border-radius: 50px; padding: .35rem .85rem;
+      font-size: .73rem; font-weight: 600;
+      color: rgba(255,255,255,.8); margin: .22rem;
+      transition: all .3s;
+    }
+    .service-pill:hover { background:rgba(0,198,255,.15); border-color:var(--primary); color:#fff; }
+    .service-pill i { color:var(--primary); font-size:.8rem; }
+
+    .mini-chart {
+      margin-top: 1.3rem; padding-top: 1.3rem;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .chart-label { font-size:.72rem; color:var(--muted); margin-bottom:.7rem; font-weight:500; }
+    .chart-bar-row { display:flex; align-items:center; gap:8px; margin-bottom:.55rem; }
+    .chart-bar-label { font-size:.68rem; color:rgba(255,255,255,.6); width:75px; flex-shrink:0; }
+    .chart-bar-track { flex:1; height:5px; background:rgba(255,255,255,.06); border-radius:10px; overflow:hidden; }
+    .chart-bar-fill { height:100%; border-radius:10px; background:var(--grad); animation:barGrow 1.5s ease forwards; }
+    @keyframes barGrow { from{width:0!important} }
+    .chart-bar-pct { font-size:.68rem; color:var(--primary); font-weight:700; width:30px; text-align:right; }
+
+    /* Floating badges — hidden on small screens */
+    .float-badge {
+      position: absolute;
+      background: rgba(10,22,40,.92);
+      border: 1px solid rgba(0,198,255,.25);
+      border-radius: 13px; padding: .6rem .9rem;
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; gap: 9px;
+      font-size: .76rem; font-weight: 600; color: #fff;
+      box-shadow: 0 10px 28px rgba(0,0,0,.4);
+      animation: floatBadge 4s ease-in-out infinite;
+      white-space: nowrap;
+    }
+    .float-badge-1 { top:-18px; right:-18px; animation-delay:0s; }
+    .float-badge-2 { bottom:55px; left:-28px; animation-delay:2s; }
+    @keyframes floatBadge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .float-badge i { font-size:1.1rem; color:var(--primary); }
+
+    @media (max-width:1100px) { .float-badge { display:none; } }
+
+    /* ═══════════════════════════════════════════════
+       ABOUT / VISION
+    ═══════════════════════════════════════════════ */
+    #about { background:var(--dark2); position:relative; overflow:hidden; }
+    #about::before {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse at 80% 50%,rgba(0,198,255,.05) 0%,transparent 60%);
+    }
+
+    .vision-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px; padding: 1.6rem;
+      height: 100%; transition: all .4s;
+      position: relative; overflow: hidden;
+    }
+    .vision-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:2px;
+      background:var(--grad); transform:scaleX(0); transition:transform .4s;
+    }
+    .vision-card:hover::before { transform:scaleX(1); }
+    .vision-card:hover { transform:translateY(-7px); border-color:rgba(0,198,255,.35); box-shadow:0 20px 55px rgba(0,0,0,.4); }
+
+    .vision-icon {
+      width:50px; height:50px; border-radius:14px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.35rem; margin-bottom:1rem;
+    }
+    .icon-blue   { background:rgba(0,198,255,.12);  color:var(--primary); }
+    .icon-purple { background:rgba(123,47,247,.12); color:#a855f7; }
+    .icon-green  { background:rgba(16,185,129,.12); color:#10b981; }
+    .icon-orange { background:rgba(249,115,22,.12); color:#f97316; }
+    .icon-red    { background:rgba(239,68,68,.12);  color:#ef4444; }
+
+    .vision-card h4 { font-size:1rem; font-weight:700; margin-bottom:.5rem; }
+    .vision-card p  { font-size:.84rem; color:var(--muted); line-height:1.7; }
+
+    /* Skills */
+    .skill-item {
+      display:flex; align-items:center; gap:11px;
+      padding:.75rem 0; border-bottom:1px solid rgba(255,255,255,.05);
+    }
+    .skill-item:last-child { border-bottom:none; }
+    .skill-icon {
+      width:38px; height:38px; border-radius:10px;
+      background:rgba(0,198,255,.1);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--primary); font-size:.95rem; flex-shrink:0;
+    }
+    .skill-info { flex:1; min-width:0; }
+    .skill-name { font-size:.84rem; font-weight:600; color:rgba(255,255,255,.9); margin-bottom:4px; }
+    .skill-bar-track { height:4px; background:rgba(255,255,255,.06); border-radius:10px; overflow:hidden; }
+    .skill-bar-fill  { height:100%; border-radius:10px; background:var(--grad); }
+
+    /* ═══════════════════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════════════════ */
+    #services { background:var(--dark); }
+
+    .tier-label {
+      display:inline-flex; align-items:center; gap:6px;
+      font-size:.68rem; font-weight:800; letter-spacing:.12em;
+      text-transform:uppercase; padding:.28rem .85rem;
+      border-radius:50px; margin-bottom:.9rem;
+    }
+    .tier-1 { background:rgba(0,198,255,.12);  color:var(--primary); border:1px solid rgba(0,198,255,.25); }
+    .tier-2 { background:rgba(123,47,247,.12); color:#a855f7;        border:1px solid rgba(123,47,247,.25); }
+    .tier-3 { background:rgba(249,115,22,.12); color:#f97316;        border:1px solid rgba(249,115,22,.25); }
+
+    .service-card {
+      background:var(--card-bg);
+      border:1px solid var(--card-border);
+      border-radius:22px; padding:2rem;
+      height:100%; transition:all .4s cubic-bezier(.175,.885,.32,1.275);
+      position:relative; overflow:hidden;
+    }
+    .service-card::after {
+      content:''; position:absolute; inset:0;
+      background:var(--grad-glow); opacity:0;
+      transition:opacity .4s; border-radius:22px;
+    }
+    .service-card:hover::after { opacity:1; }
+    .service-card:hover { transform:translateY(-9px) scale(1.015); border-color:rgba(0,198,255,.4); box-shadow:0 28px 70px rgba(0,0,0,.5); }
+    .service-card-inner { position:relative; z-index:1; }
+
+    .service-icon-big {
+      width:62px; height:62px; border-radius:18px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.6rem; margin-bottom:1.3rem;
+    }
+    .service-card h3 { font-size:1.15rem; font-weight:700; margin-bottom:.7rem; }
+    .service-card p  { font-size:.84rem; color:var(--muted); margin-bottom:1.3rem; line-height:1.7; }
+
+    .service-list { list-style:none; padding:0; }
+    .service-list li {
+      display:flex; align-items:center; gap:9px;
+      font-size:.82rem; color:rgba(255,255,255,.75);
+      padding:.38rem 0; border-bottom:1px solid rgba(255,255,255,.04);
+    }
+    .service-list li:last-child { border-bottom:none; }
+    .service-list li i { font-size:.72rem; color:var(--primary); flex-shrink:0; }
+
+    /* ═══════════════════════════════════════════════
+       CLIENTS
+    ═══════════════════════════════════════════════ */
+    #clients { background:var(--dark2); }
+
+    .client-card {
+      background:var(--card-bg);
+      border:1px solid var(--card-border);
+      border-radius:18px; padding:1.6rem 1.2rem;
+      text-align:center; transition:all .4s; height:100%;
+    }
+    .client-card:hover { transform:translateY(-7px); border-color:rgba(0,198,255,.35); box-shadow:0 18px 45px rgba(0,0,0,.4); }
+
+    .client-icon {
+      width:58px; height:58px; border-radius:16px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.45rem; margin:0 auto 1rem;
+    }
+    .client-card h5 { font-size:.95rem; font-weight:700; margin-bottom:.4rem; }
+    .client-card p  { font-size:.78rem; color:var(--muted); line-height:1.6; }
+
+    .direction-card {
+      background:var(--card-bg);
+      border:1px solid var(--card-border);
+      border-radius:18px; padding:1.8rem;
+      transition:all .4s; height:100%;
+    }
+    .direction-card:hover { transform:translateY(-5px); border-color:rgba(0,198,255,.3); }
+    .direction-card h4 {
+      font-size:1.05rem; font-weight:700; margin-bottom:.9rem;
+      display:flex; align-items:center; gap:9px;
+    }
+    .direction-list { list-style:none; padding:0; }
+    .direction-list li {
+      display:flex; align-items:center; gap:9px;
+      font-size:.84rem; color:rgba(255,255,255,.7);
+      padding:.45rem 0; border-bottom:1px solid rgba(255,255,255,.04);
+    }
+    .direction-list li:last-child { border-bottom:none; }
+    .direction-list li i { color:var(--primary); font-size:.76rem; }
+
+    /* ═══════════════════════════════════════════════
+       TEAM
+    ═══════════════════════════════════════════════ */
+    #team { background:var(--dark); }
+
+    .team-card {
+      background:var(--card-bg);
+      border:1px solid var(--card-border);
+      border-radius:22px; padding:2.2rem 1.8rem;
+      text-align:center; transition:all .4s;
+      position:relative; overflow:hidden; height:100%;
+    }
+    .team-card::before {
+      content:''; position:absolute; top:0; left:0; right:0;
+      height:3px; background:var(--grad);
+    }
+    .team-card:hover { transform:translateY(-9px); box-shadow:0 28px 65px rgba(0,0,0,.4),0 0 38px rgba(0,198,255,.1); }
+
+    .team-avatar {
+      width:82px; height:82px; border-radius:50%;
+      margin:0 auto 1.1rem;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.8rem; font-weight:800;
+      font-family:'Space Grotesk',sans-serif;
+      background:var(--grad);
+      box-shadow:0 0 28px rgba(0,198,255,.3);
+    }
+    .team-card h4   { font-size:1.1rem; font-weight:700; margin-bottom:.25rem; }
+    .team-role      { font-size:.78rem; color:var(--primary); font-weight:600; margin-bottom:.9rem; letter-spacing:.05em; }
+    .team-card p    { font-size:.82rem; color:var(--muted); line-height:1.7; }
+
+    /* ═══════════════════════════════════════════════
+       ROADMAP
+    ═══════════════════════════════════════════════ */
+    #roadmap { background:var(--dark2); }
+
+    .roadmap-card {
+      background:var(--card-bg);
+      border:1px solid var(--card-border);
+      border-radius:18px; padding:1.8rem;
+      height:100%; transition:all .4s;
+    }
+    .roadmap-card:hover { transform:translateY(-5px); border-color:rgba(0,198,255,.3); }
+    .roadmap-card h4 {
+      font-size:1rem; font-weight:700; margin-bottom:1.1rem;
+      display:flex; align-items:center; gap:9px;
+    }
+    .roadmap-list { list-style:none; padding:0; }
+    .roadmap-list li {
+      display:flex; align-items:flex-start; gap:11px;
+      font-size:.84rem; color:rgba(255,255,255,.75);
+      padding:.55rem 0; border-bottom:1px solid rgba(255,255,255,.04);
+    }
+    .roadmap-list li:last-child { border-bottom:none; }
+    .step-num {
+      width:22px; height:22px; border-radius:50%;
+      background:var(--grad);
+      display:flex; align-items:center; justify-content:center;
+      font-size:.65rem; font-weight:800; flex-shrink:0; margin-top:1px;
+    }
+
+    /* Timeline */
+    .timeline-box {
+      background:var(--card-bg);
+      border:1px solid var(--card-border);
+      border-radius:18px; padding:2rem 1.5rem;
+    }
+    .timeline-label {
+      font-size:.72rem; color:var(--muted);
+      font-weight:700; letter-spacing:.1em;
+      text-transform:uppercase; margin-bottom:1.8rem;
+    }
+    .timeline-track { position:relative; }
+    .timeline-track-bg {
+      position:absolute; top:19px; left:0; right:0;
+      height:2px; background:rgba(255,255,255,.06);
+    }
+    .timeline-track-fill {
+      position:absolute; top:19px; left:0;
+      width:35%; height:2px; background:var(--grad);
+    }
+    .timeline-steps { display:flex; }
+    .timeline-step { flex:1; text-align:center; }
+    .t-circle {
+      width:38px; height:38px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      margin:0 auto .8rem; font-size:.75rem; font-weight:800;
+    }
+    .t-active   { background:var(--grad); box-shadow:0 0 18px rgba(0,198,255,.4); }
+    .t-current  { background:rgba(0,198,255,.15); border:2px solid var(--primary); color:var(--primary); }
+    .t-future   { background:rgba(255,255,255,.05); border:2px solid rgba(255,255,255,.1); color:rgba(255,255,255,.35); }
+    .t-label    { font-size:.75rem; font-weight:700; margin-bottom:.2rem; }
+    .t-sub      { font-size:.65rem; color:var(--muted); }
+    .t-future .t-label { color:rgba(255,255,255,.45); }
+
+    @media (max-width:480px) {
+      .t-label { font-size:.65rem; }
+      .t-sub   { font-size:.58rem; }
+      .t-circle { width:32px; height:32px; font-size:.65rem; }
+    }
+
+    /* ═══════════════════════════════════════════════
+       CTA
+    ═══════════════════════════════════════════════ */
+    #cta { background:var(--dark); position:relative; overflow:hidden; }
+    #cta::before {
+      content:''; position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      width:min(600px,90vw); height:min(600px,90vw);
+      background:radial-gradient(ellipse,rgba(0,198,255,.07) 0%,transparent 70%);
+    }
+
+    .cta-box {
+      background:var(--card-bg);
+      border:1px solid rgba(0,198,255,.2);
+      border-radius:28px; padding:clamp(2.5rem,6vw,5rem) clamp(1.5rem,5vw,3rem);
+      text-align:center; position:relative; overflow:hidden;
+    }
+    .cta-box::before {
+      content:''; position:absolute; top:0; left:0; right:0;
+      height:2px; background:var(--grad);
+    }
+    .cta-box h2 {
+      font-size:clamp(1.8rem,5vw,3.5rem);
+      font-weight:900; margin-bottom:.9rem;
+    }
+    .cta-box p {
+      font-size:clamp(.88rem,2.5vw,1.05rem);
+      color:var(--muted); max-width:480px;
+      margin:0 auto 2.2rem; line-height:1.75;
+    }
+    .cta-icons {
+      display:flex; justify-content:center; gap:1.2rem;
+      margin-bottom:2.2rem; flex-wrap:wrap;
+    }
+    .cta-icon-item {
+      display:flex; align-items:center; gap:7px;
+      font-size:.84rem; color:rgba(255,255,255,.7); font-weight:500;
+    }
+    .cta-icon-item i { color:var(--primary); font-size:.95rem; }
+
+    .cta-btn-group {
+      display:flex; gap:.9rem; justify-content:center; flex-wrap:wrap;
+    }
+    @media (max-width:480px) {
+      .cta-btn-group { flex-direction:column; align-items:stretch; }
+      .cta-btn-group .btn-primary-custom,
+      .cta-btn-group .btn-outline-custom { justify-content:center; }
+    }
+
+    /* ═══════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════ */
+    footer {
+      background:var(--dark);
+      border-top:1px solid rgba(0,198,255,.1);
+      padding:clamp(2.5rem,5vw,4rem) 0 1.8rem;
+    }
+    .footer-brand p {
+      font-size:.84rem; color:var(--muted);
+      line-height:1.75; margin-top:.9rem; max-width:270px;
+    }
+    .footer-heading {
+      font-size:.75rem; font-weight:800;
+      letter-spacing:.12em; text-transform:uppercase;
+      color:var(--primary); margin-bottom:1.1rem;
+    }
+    .footer-links { list-style:none; padding:0; }
+    .footer-links li { margin-bottom:.55rem; }
+    .footer-links a {
+      color:var(--muted); text-decoration:none;
+      font-size:.84rem; transition:color .3s;
+      display:flex; align-items:center; gap:5px;
+    }
+    .footer-links a:hover { color:var(--primary); }
+    .footer-links a i { font-size:.7rem; }
+
+    .social-links { display:flex; gap:.7rem; margin-top:1.3rem; flex-wrap:wrap; }
+    .social-link {
+      width:38px; height:38px; border-radius:11px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      display:flex; align-items:center; justify-content:center;
+      color:rgba(255,255,255,.6); text-decoration:none;
+      font-size:.95rem; transition:all .3s;
+    }
+    .social-link:hover { background:rgba(0,198,255,.1); border-color:var(--primary); color:var(--primary); transform:translateY(-3px); }
+
+    .footer-newsletter input {
+      width:100%; background:rgba(255,255,255,.05);
+      border:1px solid rgba(0,198,255,.2);
+      border-radius:11px; padding:.65rem 1rem;
+      color:#fff; font-size:.84rem; outline:none;
+      font-family:'Inter',sans-serif;
+      transition:border-color .3s;
+    }
+    .footer-newsletter input:focus { border-color:var(--primary); }
+    .footer-newsletter input::placeholder { color:var(--muted); }
+    .footer-newsletter { display:flex; gap:.5rem; margin-top:.5rem; }
+    .footer-newsletter button {
+      background:var(--grad); border:none;
+      border-radius:11px; padding:.65rem 1rem;
+      color:#fff; font-size:.9rem; cursor:pointer;
+      transition:transform .3s; flex-shrink:0;
+    }
+    .footer-newsletter button:hover { transform:scale(1.06); }
+
+    .footer-bottom {
+      border-top:1px solid rgba(255,255,255,.05);
+      margin-top:2.5rem; padding-top:1.8rem;
+      display:flex; justify-content:space-between;
+      align-items:center; flex-wrap:wrap; gap:.8rem;
+    }
+    .footer-bottom p { font-size:.78rem; color:var(--muted); margin:0; }
+    .footer-bottom span { color:var(--primary); font-weight:600; }
+
+    /* ═══════════════════════════════════════════════
+       PARTICLES
+    ═══════════════════════════════════════════════ */
+    .particle {
+      position:absolute; border-radius:50%;
+      pointer-events:none;
+      animation:particleFloat linear infinite;
+    }
+    @keyframes particleFloat {
+      0%   { transform:translateY(100vh) rotate(0deg);   opacity:0; }
+      10%  { opacity:1; }
+      90%  { opacity:1; }
+      100% { transform:translateY(-100px) rotate(720deg); opacity:0; }
+    }
+
+    /* ═══════════════════════════════════════════════
+       MOBILE-SPECIFIC OVERRIDES
+    ═══════════════════════════════════════════════ */
+
+    /* Prevent horizontal overflow on all screens */
+    .container { padding-left:max(16px,4vw); padding-right:max(16px,4vw); }
+
+    @media (max-width:991px) {
+      /* Hero stacking */
+      #hero .row { flex-direction:column; }
+      .hero-visual { margin-top:2.5rem; }
+
+      /* Reduce section padding */
+      section { padding:70px 0; }
+    }
+
+    @media (max-width:767px) {
+      section { padding:58px 0; }
+
+      /* Hero card compact */
+      .hero-card-main { padding:1.2rem; }
+      .chart-bar-label { width:65px; font-size:.65rem; }
+
+      /* Vision cards 2-col */
+      .vision-grid .col-sm-6 { width:50%; }
+
+      /* Service cards full width */
+      .service-card { padding:1.6rem; }
+
+      /* Client cards 2-col */
+      .client-grid .col-6 { width:50%; }
+
+      /* Team cards full width */
+      .team-card { padding:1.8rem 1.4rem; }
+
+      /* Footer stack */
+      .footer-bottom { flex-direction:column; text-align:center; }
+      .footer-brand p { max-width:100%; }
+    }
+
+    @media (max-width:575px) {
+      /* Hero */
+      .hero-title { font-size:clamp(1.9rem,9vw,2.8rem); }
+      .hero-subtitle { font-size:.88rem; }
+      .hero-badge { font-size:.68rem; padding:.3rem .85rem; }
+
+      /* Service pills wrap nicely */
+      .service-pill { font-size:.68rem; padding:.28rem .7rem; }
+
+      /* Client cards full width on very small */
+      .client-grid .col-6 { width:100%; }
+
+      /* CTA icons stack */
+      .cta-icons { flex-direction:column; align-items:center; gap:.7rem; }
+
+      /* Footer newsletter stacked */
+      .footer-newsletter { flex-direction:column; }
+      .footer-newsletter button { width:100%; }
+
+      /* Vision cards full width */
+      .vision-grid .col-sm-6 { width:100%; }
+    }
+
+    @media (max-width:380px) {
+      .hero-title { font-size:1.75rem; }
+      .section-title { font-size:1.55rem; }
+      .brand-name { font-size:.9rem; }
+      .brand-tagline { font-size:.55rem; }
+    }
+
+    /* Touch-friendly tap targets */
+    @media (hover:none) {
+      .btn-primary-custom,
+      .btn-outline-custom,
+      .btn-nav,
+      .social-link,
+      .nav-link { min-height:44px; }
+    }
+
+    /* Safe area for notched phones */
+    @supports (padding: env(safe-area-inset-bottom)) {
+      footer { padding-bottom: calc(1.8rem + env(safe-area-inset-bottom)); }
+      .navbar { padding-top: env(safe-area-inset-top); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     LOADER
+═══════════════════════════════════════════════ -->
+<div id="loader">
+  <div class="loader-logo">N</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <div class="loader-text">Initializing Nexora AI Studio…</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#hero">
+      <div class="brand-logo">N</div>
+      <div class="brand-text">
+        <span class="brand-name">NEXORA</span>
+        <span class="brand-tagline">AI STUDIO</span>
+      </div>
+    </a>
+
+    <button class="navbar-toggler ms-auto" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-2 mt-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#about">Vision</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#clients">Clients</a></li>
+        <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+        <li class="nav-item"><a class="nav-link" href="#roadmap">Roadmap</a></li>
+        <li class="nav-item mt-1 mt-lg-0 ms-lg-2">
+          <a class="nav-link btn-nav" href="#cta">Let's Connect</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"><div class="hero-grid"></div></div>
+  <div id="particles-container"></div>
+
+  <div class="container hero-content">
+    <div class="row align-items-center g-4 g-lg-5">
+
+      <!-- Left -->
+      <div class="col-12 col-lg-6" data-aos="fade-right" data-aos-duration="900">
+        <div class="hero-badge"><span class="dot"></span>March 2026 — Now Live</div>
+        <h1 class="hero-title">
+          Where <span class="gradient-text">Creativity</span><br/>
+          Meets <span class="gradient-text">Intelligence</span>
+        </h1>
+        <p class="hero-subtitle">
+          A next-generation Creative &amp; AI Production Studio delivering world-class branding,
+          design, and AI-powered solutions for startups, tech companies, colleges, and agencies.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#services" class="btn-primary-custom">
+            <i class="bi bi-grid-3x3-gap-fill"></i> Explore Services
+          </a>
+          <a href="#cta" class="btn-outline-custom">
+            <i class="bi bi-send-fill"></i> Get in Touch
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">3+</div>
+            <div class="stat-label">Service Tiers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">Target Markets</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Creative Potential</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="col-12 col-lg-6" data-aos="fade-left" data-aos-duration="900" data-aos-delay="200">
+        <div class="hero-visual">
+          <div class="float-badge float-badge-1">
+            <i class="bi bi-robot"></i><span>AI-Powered Studio</span>
+          </div>
+          <div class="float-badge float-badge-2">
+            <i class="bi bi-stars"></i><span>Premium Quality</span>
+          </div>
+
+          <div class="hero-card-main">
+            <div class="card-header-row">
+              <div class="card-dot dot-red"></div>
+              <div class="card-dot dot-yellow"></div>
+              <div class="card-dot dot-green"></div>
+              <span class="card-title-small">nexora-studio.ai</span>
+            </div>
+
+            <div style="margin-bottom:1.1rem;">
+              <div style="font-size:.68rem;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.7rem;">Our Capabilities</div>
+              <div>
+                <span class="service-pill"><i class="bi bi-palette-fill"></i>Brand Identity</span>
+                <span class="service-pill"><i class="bi bi-robot"></i>AI Visuals</span>
+                <span class="service-pill"><i class="bi bi-camera-video-fill"></i>Brand Videos</span>
+                <span class="service-pill"><i class="bi bi-globe2"></i>Web Design</span>
+                <span class="service-pill"><i class="bi bi-phone-fill"></i>Social Content</span>
+                <span class="service-pill"><i class="bi bi-cpu-fill"></i>AI SaaS</span>
+                <span class="service-pill"><i class="bi bi-heart-pulse-fill"></i>Medical AI</span>
+              </div>
+            </div>
+
+            <div class="mini-chart">
+              <div class="chart-label">Expertise Breakdown</div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Graphics</div>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:95%"></div></div>
+                <div class="chart-bar-pct">95%</div>
+              </div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">AI Eng.</div>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:90%"></div></div>
+                <div class="chart-bar-pct">90%</div>
+              </div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Branding</div>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:88%"></div></div>
+                <div class="chart-bar-pct">88%</div>
+              </div>
+              <div class="chart-bar-row">
+                <div class="chart-bar-label">Content</div>
+                <div class="chart-bar-track"><div class="chart-bar-fill" style="width:85%"></div></div>
+                <div class="chart-bar-pct">85%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT / VISION
+═══════════════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="row align-items-center g-4 g-lg-5">
+
+      <!-- Left text -->
+      <div class="col-12 col-lg-5" data-aos="fade-right" data-aos-duration="800">
+        <div class="section-badge"><i class="bi bi-eye-fill"></i>Our Vision</div>
+        <h2 class="section-title">A Studio Built for the <span class="gradient-text">Future</span></h2>
+        <div class="divider-line"></div>
+        <p style="color:var(--muted);font-size:clamp(.84rem,2vw,.95rem);line-height:1.8;margin-bottom:1.2rem;">
+          Nexora AI Studio is a <strong style="color:#fff;">Creative + AI Production Studio</strong> delivering
+          high-quality graphics, branding, and intelligent digital solutions. We blend human creativity
+          with machine intelligence to craft experiences that stand out.
+        </p>
+        <p style="color:var(--muted);font-size:clamp(.84rem,2vw,.95rem);line-height:1.8;">
+          Our target: <strong style="color:#fff;">Startups, Tech Companies, Colleges &amp; Agencies</strong> —
+          anyone who demands excellence in their visual and digital identity.
+        </p>
+
+        <div style="margin-top:1.8rem;">
+          <div class="skill-item">
+            <div class="skill-icon"><i class="bi bi-palette2"></i></div>
+            <div class="skill-info">
+              <div class="skill-name">Graphics Design &amp; Branding</div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-icon"><i class="bi bi-cpu"></i></div>
+            <div class="skill-info">
+              <div class="skill-name">AI Engineering &amp; Development</div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-icon"><i class="bi bi-megaphone"></i></div>
+            <div class="skill-info">
+              <div class="skill-name">Marketing &amp; Content Strategy</div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-icon"><i class="bi bi-globe"></i></div>
+            <div class="skill-info">
+              <div class="skill-name">Web &amp; Product Design</div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right cards -->
+      <div class="col-12 col-lg-7" data-aos="fade-left" data-aos-duration="800" data-aos-delay="150">
+        <div class="row g-3 vision-grid">
+          <div class="col-6 col-sm-6">
+            <div class="vision-card" data-aos="zoom-in" data-aos-delay="100">
+              <div class="vision-icon icon-blue"><i class="bi bi-lightning-charge-fill"></i></div>
+              <h4>Creative Production</h4>
+              <p>World-class visual content, brand identities, and marketing materials crafted with precision.</p>
+            </div>
+          </div>
+          <div class="col-6 col-sm-6">
+            <div class="vision-card" data-aos="zoom-in" data-aos-delay="200">
+              <div class="vision-icon icon-purple"><i class="bi bi-robot"></i></div>
+              <h4>AI Engineering</h4>
+              <p>Cutting-edge AI solutions and intelligent systems that transform how businesses operate.</p>
+            </div>
+          </div>
+          <div class="col-6 col-sm-6">
+            <div class="vision-card" data-aos="zoom-in" data-aos-delay="300">
+              <div class="vision-icon icon-green"><i class="bi bi-graph-up-arrow"></i></div>
+              <h4>Business Growth</h4>
+              <p>Strategic branding and content that drives real results — more clients, more conversions.</p>
+            </div>
+          </div>
+          <div class="col-6 col-sm-6">
+            <div class="vision-card" data-aos="zoom-in" data-aos-delay="400">
+              <div class="vision-icon icon-orange"><i class="bi bi-globe2"></i></div>
+              <h4>Global Reach</h4>
+              <p>Serving clients across industries and borders, with a vision to expand internationally.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SERVICES
+═══════════════════════════════════════════════ -->
+<section id="services">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <div class="section-badge"><i class="bi bi-grid-3x3-gap-fill"></i>What We Offer</div>
+      <h2 class="section-title">Our <span class="gradient-text">Services</span></h2>
+      <div class="divider-line center"></div>
+      <p class="section-subtitle">Three tiers of excellence — from ready-to-deploy services to visionary AI products.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Tier 1 -->
+      <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-card">
+          <div class="service-card-inner">
+            <div class="tier-label tier-1"><i class="bi bi-check-circle-fill"></i>Tier 1 — Available Now</div>
+            <div class="service-icon-big icon-blue"><i class="bi bi-palette-fill"></i></div>
+            <h3>Creative Design</h3>
+            <p>Ready-to-deploy, high-quality creative services that elevate your brand from day one.</p>
+            <ul class="service-list">
+              <li><i class="bi bi-arrow-right-circle-fill"></i>Brand Identity &amp; Logo Design</li>
+              <li><i class="bi bi-arrow-right-circle-fill"></i>Social Media Content &amp; Graphics</li>
+              <li><i class="bi bi-arrow-right-circle-fill"></i>Marketing Materials &amp; Posters</li>
+              <li><i class="bi bi-arrow-right-circle-fill"></i>AI-Enhanced Visuals</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tier 2 -->
+      <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-card" style="border-color:rgba(123,47,247,.25);">
+          <div class="service-card-inner">
+            <div class="tier-label tier-2"><i class="bi bi-clock-fill"></i>Tier 2 — Ready to Deliver</div>
+            <div class="service-icon-big icon-purple"><i class="bi bi-play-circle-fill"></i></div>
+            <h3>Digital Production</h3>
+            <p>Advanced digital services for clients seeking a complete and powerful digital presence.</p>
+            <ul class="service-list">
+              <li><i class="bi bi-arrow-right-circle-fill"></i>Brand Videos &amp; Reels</li>
+              <li><i class="bi bi-arrow-right-circle-fill"></i>Website Design</li>
+              <li><i class="bi bi-arrow-right-circle-fill"></i>Content Strategy</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="col-12 col-md-6 col-lg-4 mx-md-auto" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-card" style="border-color:rgba(249,115,22,.25);">
+          <div class="service-card-inner">
+            <div class="tier-label tier-3"><i class="bi bi-rocket-takeoff-fill"></i>Tier 3 — Long-Term Vision</div>
+            <div class="service-icon-big icon-orange"><i class="bi bi-cpu-fill"></i></div>
+            <h3>AI Products</h3>
+            <p>The future of Nexora — intelligent, scalable AI products that redefine entire industries.</p>
+            <ul class="service-list">
+              <li><i class="bi bi-arrow-right-circle-fill"></i>Medical AI Application</li>
+              <li><i class="bi bi-arrow-right-circle-fill"></i>AI Automation Tools</li>
+              <li><i class="bi bi-arrow-right-circle-fill"></i>AI SaaS Products</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CLIENTS & DIRECTIONS
+═══════════════════════════════════════════════ -->
+<section id="clients">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <div class="section-badge"><i class="bi bi-people-fill"></i>Who We Serve</div>
+      <h2 class="section-title">Target <span class="gradient-text">Clients</span></h2>
+      <div class="divider-line center"></div>
+      <p class="section-subtitle">We partner with ambitious organizations ready to elevate their brand and embrace intelligent technology.</p>
+    </div>
+
+    <div class="row g-3 g-md-4 client-grid mb-5">
+      <div class="col-6 col-sm-4 col-lg" data-aos="zoom-in" data-aos-delay="100">
+        <div class="client-card">
+          <div class="client-icon icon-blue"><i class="bi bi-rocket-takeoff-fill"></i></div>
+          <h5>Startups</h5>
+          <p>New ventures needing powerful brand identities to make their mark.</p>
+        </div>
+      </div>
+      <div class="col-6 col-sm-4 col-lg" data-aos="zoom-in" data-aos-delay="150">
+        <div class="client-card">
+          <div class="client-icon icon-purple"><i class="bi bi-laptop-fill"></i></div>
+          <h5>Tech Companies</h5>
+          <p>Technology firms seeking cutting-edge visual and AI solutions.</p>
+        </div>
+      </div>
+      <div class="col-6 col-sm-4 col-lg" data-aos="zoom-in" data-aos-delay="200">
+        <div class="client-card">
+          <div class="client-icon icon-green"><i class="bi bi-mortarboard-fill"></i></div>
+          <h5>Colleges</h5>
+          <p>Educational institutions building modern, engaging digital identities.</p>
+        </div>
+      </div>
+      <div class="col-6 col-sm-4 col-lg" data-aos="zoom-in" data-aos-delay="250">
+        <div class="client-card">
+          <div class="client-icon icon-orange"><i class="bi bi-building-fill"></i></div>
+          <h5>Agencies</h5>
+          <p>Creative and marketing agencies looking for a reliable production partner.</p>
+        </div>
+      </div>
+      <div class="col-6 col-sm-4 col-lg" data-aos="zoom-in" data-aos-delay="300">
+        <div class="client-card">
+          <div class="client-icon icon-red"><i class="bi bi-heart-pulse-fill"></i></div>
+          <h5>Healthcare</h5>
+          <p>Healthcare providers leveraging AI for smarter patient experiences.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Business Directions -->
+    <div class="row g-3 g-md-4 mt-1">
+      <div class="col-12" data-aos="fade-up">
+        <div class="section-badge"><i class="bi bi-compass-fill"></i>Business Directions</div>
+        <h3 class="section-title" style="font-size:clamp(1.5rem,4vw,1.9rem);">How We <span class="gradient-text">Create Value</span></h3>
+      </div>
+      <div class="col-12 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="direction-card">
+          <h4><i class="bi bi-palette-fill" style="color:var(--primary);"></i>Creative Services</h4>
+          <ul class="direction-list">
+            <li><i class="bi bi-play-circle-fill"></i>Brand Videos &amp; Motion Graphics</li>
+            <li><i class="bi bi-stars"></i>AI-Enhanced Visuals &amp; Artwork</li>
+            <li><i class="bi bi-instagram"></i>Social Media Content Production</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-12 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="direction-card">
+          <h4><i class="bi bi-cpu-fill" style="color:#a855f7;"></i>AI Products</h4>
+          <ul class="direction-list">
+            <li><i class="bi bi-heart-pulse-fill"></i>Medical AI Application</li>
+            <li><i class="bi bi-gear-wide-connected"></i>AI Content &amp; Automation Systems</li>
+            <li><i class="bi bi-cloud-fill"></i>Scalable AI SaaS Platforms</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TEAM
+═══════════════════════════════════════════════ -->
+<section id="team">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <div class="section-badge"><i class="bi bi-people-fill"></i>The Team</div>
+      <h2 class="section-title">Meet the <span class="gradient-text">Builders</span></h2>
+      <div class="divider-line center"></div>
+      <p class="section-subtitle">A powerhouse duo combining creative mastery and AI engineering to build the future.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-12 col-sm-10 col-md-6 col-lg-5" data-aos="fade-right" data-aos-delay="100">
+        <div class="team-card">
+          <div class="team-avatar">D</div>
+          <h4>The Designer</h4>
+          <div class="team-role">Graphics &amp; Creative Director</div>
+          <p>Masters of visual storytelling, brand identity, and creative production. Turning ideas into stunning visual experiences that captivate and convert.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-top:1.1rem;">
+            <span class="service-pill"><i class="bi bi-palette-fill"></i>Brand Design</span>
+            <span class="service-pill"><i class="bi bi-camera-fill"></i>Visual Content</span>
+            <span class="service-pill"><i class="bi bi-pen-fill"></i>Creative Strategy</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-10 col-md-6 col-lg-5" data-aos="fade-left" data-aos-delay="200">
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#7b2ff7,#a855f7);">A</div>
+          <h4>The AI Engineer</h4>
+          <div class="team-role" style="color:#a855f7;">AI Engineer &amp; Business Lead</div>
+          <p>Expert in AI development, automation, and business strategy. Bridging the gap between cutting-edge technology and real-world business impact.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-top:1.1rem;">
+            <span class="service-pill"><i class="bi bi-robot"></i>AI Engineering</span>
+            <span class="service-pill"><i class="bi bi-briefcase-fill"></i>Business Dev</span>
+            <span class="service-pill"><i class="bi bi-code-slash"></i>Product Build</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     ROADMAP
+═══════════════════════════════════════════════ -->
+<section id="roadmap">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <div class="section-badge"><i class="bi bi-map-fill"></i>Our Journey</div>
+      <h2 class="section-title">The <span class="gradient-text">Roadmap</span></h2>
+      <div class="divider-line center"></div>
+      <p class="section-subtitle">A clear path from launch to global scale — built with intention and ambition.</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="roadmap-card" style="border-color:rgba(0,198,255,.25);">
+          <h4><i class="bi bi-lightning-charge-fill" style="color:var(--primary);"></i>Short-Term Plan</h4>
+          <ul class="roadmap-list">
+            <li><div class="step-num">1</div>Launch Nexora AI Studio Website</li>
+            <li><div class="step-num">2</div>Build Portfolio Projects (3–5 samples)</li>
+            <li><div class="step-num">3</div>Start Acquiring First Clients</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-12 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="roadmap-card" style="border-color:rgba(123,47,247,.25);">
+          <h4><i class="bi bi-rocket-takeoff-fill" style="color:#a855f7;"></i>Long-Term Vision</h4>
+          <ul class="roadmap-list">
+            <li><div class="step-num" style="background:linear-gradient(135deg,#7b2ff7,#a855f7);">1</div>Launch Medical AI Application</li>
+            <li><div class="step-num" style="background:linear-gradient(135deg,#7b2ff7,#a855f7);">2</div>Expand to International Clients</li>
+            <li><div class="step-num" style="background:linear-gradient(135deg,#7b2ff7,#a855f7);">3</div>Scale Up with AI SaaS Products</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="row" data-aos="fade-up" data-aos-delay="300">
+      <div class="col-12">
+        <div class="timeline-box">
+          <div class="timeline-label">Growth Timeline</div>
+          <div class="timeline-track">
+            <div class="timeline-track-bg"></div>
+            <div class="timeline-track-fill"></div>
+            <div class="timeline-steps">
+              <div class="timeline-step">
+                <div class="t-circle t-active">✓</div>
+                <div class="t-label">Launch</div>
+                <div class="t-sub">Mar 2026</div>
+              </div>
+              <div class="timeline-step">
+                <div class="t-circle t-current">2</div>
+                <div class="t-label">Portfolio</div>
+                <div class="t-sub">Q2 2026</div>
+              </div>
+              <div class="timeline-step">
+                <div class="t-circle t-future">3</div>
+                <div class="t-label">Scale</div>
+                <div class="t-sub">Q4 2026</div>
+              </div>
+              <div class="timeline-step">
+                <div class="t-circle t-future">4</div>
+                <div class="t-label">Global</div>
+                <div class="t-sub">2027+</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CTA
+═══════════════════════════════════════════════ -->
+<section id="cta">
+  <div class="container" data-aos="zoom-in" data-aos-duration="800">
+    <div class="cta-box">
+      <div class="section-badge" style="margin-bottom:1.3rem;"><i class="bi bi-handshake-fill"></i>Let's Build Together</div>
+      <h2>Ready to <span class="gradient-text">Transform</span><br/>Your Brand?</h2>
+      <p>Whether you're a startup, a tech company, or a healthcare provider — Nexora AI Studio is your creative and AI partner for the future.</p>
+      <div class="cta-icons">
+        <div class="cta-icon-item"><i class="bi bi-check-circle-fill"></i>Free Consultation</div>
+        <div class="cta-icon-item"><i class="bi bi-check-circle-fill"></i>Fast Turnaround</div>
+        <div class="cta-icon-item"><i class="bi bi-check-circle-fill"></i>AI-Powered Quality</div>
+        <div class="cta-icon-item"><i class="bi bi-check-circle-fill"></i>Global Standards</div>
+      </div>
+      <div class="cta-btn-group">
+        <a href="mailto:hello@nexora.ai" class="btn-primary-custom">
+          <i class="bi bi-envelope-fill"></i>hello@nexora.ai
+        </a>
+        <a href="#services" class="btn-outline-custom">
+          <i class="bi bi-grid-3x3-gap-fill"></i>View Services
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-12 col-sm-6 col-lg-4 footer-brand">
+        <a href="#hero" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+          <div class="brand-logo">N</div>
+          <div class="brand-text">
+            <span class="brand-name">NEXORA</span>
+            <span class="brand-tagline">AI STUDIO</span>
+          </div>
+        </a>
+        <p>Where Creativity Meets Intelligence. A next-generation AI &amp; Creative Production Studio building the future, one brand at a time.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-link" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-link" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="#" class="social-link" aria-label="Dribbble"><i class="bi bi-dribbble"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-sm-3 col-lg-2">
+        <div class="footer-heading">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services"><i class="bi bi-chevron-right"></i>Brand Identity</a></li>
+          <li><a href="#services"><i class="bi bi-chevron-right"></i>AI Visuals</a></li>
+          <li><a href="#services"><i class="bi bi-chevron-right"></i>Brand Videos</a></li>
+          <li><a href="#services"><i class="bi bi-chevron-right"></i>Web Design</a></li>
+          <li><a href="#services"><i class="bi bi-chevron-right"></i>AI SaaS</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-sm-3 col-lg-2">
+        <div class="footer-heading">Company</div>
+        <ul class="footer-links">
+          <li><a href="#about"><i class="bi bi-chevron-right"></i>Vision</a></li>
+          <li><a href="#team"><i class="bi bi-chevron-right"></i>Team</a></li>
+          <li><a href="#roadmap"><i class="bi bi-chevron-right"></i>Roadmap</a></li>
+          <li><a href="#clients"><i class="bi bi-chevron-right"></i>Clients</a></li>
+          <li><a href="#cta"><i class="bi bi-chevron-right"></i>Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <div class="footer-heading">Stay in Touch</div>
+        <p style="font-size:.84rem;color:var(--muted);margin-bottom:.9rem;line-height:1.7;">
+          Have a project in mind? Drop your email and let's create something extraordinary together.
+        </p>
+        <div class="footer-newsletter">
+          <input type="email" placeholder="your@email.com" aria-label="Email address"/>
+          <button aria-label="Send"><i class="bi bi-send-fill"></i></button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 <span>Nexora AI Studio</span>. All rights reserved.</p>
+      <p>Built with <span>♥</span> — Where Creativity Meets Intelligence 🤖</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  /* ── Loader ── */
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1800);
+  });
+
+  /* ── AOS ── */
+  AOS.init({
+    once: true, offset: 60,
+    easing: 'ease-out-cubic',
+    disable: window.innerWidth < 480 ? 'phone' : false
+  });
+
+  /* ── Navbar scroll ── */
+  const nav = document.getElementById('mainNav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 50);
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ── Active nav highlight ── */
+  const sections  = document.querySelectorAll('section[id]');
+  const navLinks  = document.querySelectorAll('.nav-link:not(.btn-nav)');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
+    navLinks.forEach(l => {
+      l.style.color = l.getAttribute('href') === `#${cur}` ? 'rgba(0,198,255,1)' : '';
+    });
+  }, { passive: true });
+
+  /* ── Smooth scroll + close mobile menu ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const offset = parseInt(getComputedStyle(document.documentElement)
+        .getPropertyValue('--nav-h')) || 68;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+      const menu = document.getElementById('navMenu');
+      if (menu.classList.contains('show')) {
+        bootstrap.Collapse.getOrCreateInstance(menu).hide();
+      }
+    });
+  });
+
+  /* ── Particles (fewer on mobile) ── */
+  const isMobile = window.innerWidth < 768;
+  const count    = isMobile ? 12 : 25;
+  const container = document.getElementById('particles-container');
+  const colors    = ['rgba(0,198,255,', 'rgba(123,47,247,', 'rgba(0,114,255,'];
+  for (let i = 0; i < count; i++) {
+    const p    = document.createElement('div');
+    p.classList.add('particle');
+    const size  = Math.random() * 3.5 + 1;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      background:${color}${(Math.random()*.5+.15).toFixed(2)});
+      animation-duration:${Math.random()*14+9}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    container.appendChild(p);
+  }
+
+  /* ── Resize: re-init AOS on orientation change ── */
+  window.addEventListener('orientationchange', () => {
+    setTimeout(() => AOS.refresh(), 300);
+  });
+</script>
+</body>
+</html>
